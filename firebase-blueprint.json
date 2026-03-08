@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "SavedStory": {
+      "title": "Saved Story",
+      "description": "A story split into parts for shorts videos",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who saved the story" },
+        "originalStory": { "type": "string", "description": "The full original text" },
+        "title": { "type": "string", "description": "A title for the story" },
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "partNumber": { "type": "integer" },
+              "title": { "type": "string" },
+              "text": { "type": "string" },
+              "estimatedDuration": { "type": "integer" },
+              "hook": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "originalStory", "parts", "createdAt"]
+    }
+  },
+  "firestore": {
+    "stories": {
+      "schema": "SavedStory",
+      "description": "Collection of saved stories"
+    }
+  }
+}
